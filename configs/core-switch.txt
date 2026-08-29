@@ -1,0 +1,128 @@
+! =============================================
+! CORE SWITCH CONFIGURATION (Cisco 3560, Layer 3)
+! SecureCampusNet
+! =============================================
+
+hostname CoreSwitch
+!
+ip routing
+!
+ip domain-name securecampusnet.local
+!
+username admin privilege 15 secret Cisco@123
+!
+! --- Trunk Interfaces to Access Switches ---
+interface FastEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+! --- VLAN Database ---
+vlan 10
+ name CS
+vlan 20
+ name Computer_Lab
+vlan 30
+ name Mathematics
+vlan 40
+ name Physics
+vlan 50
+ name Chemistry
+vlan 60
+ name Botany
+vlan 70
+ name Zoology
+vlan 80
+ name Urdu
+vlan 90
+ name Political_Science
+vlan 100
+ name HPE
+vlan 110
+ name Administration
+vlan 120
+ name Library
+vlan 130
+ name Server_Room
+!
+! --- VLAN Interfaces (SVIs) / Inter-VLAN Routing ---
+interface Vlan10
+ ip address 192.168.10.1 255.255.255.192
+!
+interface Vlan20
+ ip address 192.168.10.65 255.255.255.224
+!
+interface Vlan30
+ ip address 192.168.10.97 255.255.255.224
+ ip helper-address 192.168.11.50
+!
+interface Vlan40
+ ip address 192.168.10.129 255.255.255.224
+ ip helper-address 192.168.11.50
+!
+interface Vlan50
+ ip address 192.168.10.161 255.255.255.224
+ ip helper-address 192.168.11.50
+!
+interface Vlan60
+ ip address 192.168.10.193 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan70
+ ip address 192.168.10.209 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan80
+ ip address 192.168.10.225 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan90
+ ip address 192.168.10.241 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan100
+ ip address 192.168.11.1 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan110
+ ip address 192.168.11.17 255.255.255.240
+ ip helper-address 192.168.11.50
+ ip access-group 100 out
+!
+interface Vlan120
+ ip address 192.168.11.33 255.255.255.240
+ ip helper-address 192.168.11.50
+!
+interface Vlan130
+ ip address 192.168.11.49 255.255.255.248
+!
+! --- Access Control List: Protects Administration (VLAN 110) ---
+access-list 100 permit icmp any 192.168.11.16 0.0.0.15 echo-reply
+access-list 100 deny ip 192.168.10.0 0.0.0.255 192.168.11.16 0.0.0.15
+access-list 100 deny ip 192.168.11.0 0.0.0.15 192.168.11.16 0.0.0.15
+access-list 100 deny ip 192.168.11.32 0.0.0.15 192.168.11.16 0.0.0.15
+access-list 100 deny ip 192.168.11.48 0.0.0.7 192.168.11.16 0.0.0.15
+access-list 100 permit ip any any
+!
+! --- SSH Remote Management ---
+line vty 0 4
+ login local
+ transport input ssh
+!
+! --- Security Banner ---
+banner motd #
+AUTHORIZED ACCESS ONLY - SecureCampusNet - Unauthorized access is prohibited
+#
+!
+end

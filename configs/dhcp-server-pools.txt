@@ -1,0 +1,23 @@
+! =============================================
+! DHCP SERVER CONFIGURATION (Server-Room, GUI-based)
+! Configured via Packet Tracer Server > Services > DHCP
+! SecureCampusNet
+! =============================================
+
+Server Static IP: 192.168.11.50 / 255.255.255.248, Gateway: 192.168.11.49
+
+Pool Name       | Default Gateway   | Start IP        | Subnet Mask       | Max Users
+----------------|-------------------|-----------------|-------------------|----------
+Math_Pool       | 192.168.10.97     | 192.168.10.98   | 255.255.255.224   | 20
+Physics_Pool    | 192.168.10.129    | 192.168.10.130  | 255.255.255.224   | 20
+Chemistry_Pool  | 192.168.10.161    | 192.168.10.162  | 255.255.255.224   | 20
+Botany_Pool     | 192.168.10.193    | 192.168.10.194  | 255.255.255.240   | 10
+Zoology_Pool    | 192.168.10.209    | 192.168.10.210  | 255.255.255.240   | 10
+Urdu_Pool       | 192.168.10.225    | 192.168.10.226  | 255.255.255.240   | 10
+PolSci_Pool     | 192.168.10.241    | 192.168.10.242  | 255.255.255.240   | 10
+HPE_Pool        | 192.168.11.1      | 192.168.11.2    | 255.255.255.240   | 10
+Admin_Pool      | 192.168.11.17     | 192.168.11.18   | 255.255.255.240   | 10
+Library_Pool    | 192.168.11.33     | 192.168.11.34   | 255.255.255.240   | 10
+
+Note: Computer Science (VLAN 10) and Computer Lab (VLAN 20) use static IP
+addressing and are not served by DHCP.
